@@ -2,7 +2,6 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"io"
@@ -15,7 +14,11 @@ import (
 	"github.com/matttproud/golang_protobuf_extensions/pbutil"
 	"github.com/prometheus/alertmanager/nflog/nflogpb"
 	"github.com/prometheus/alertmanager/silence/silencepb"
+	"google.golang.org/protobuf/encoding/protojson"
 )
+
+// jsonOpts keeps the proto field names (snake_case) in the output.
+var jsonOpts = protojson.MarshalOptions{UseProtoNames: true}
 
 var (
 	out        bytes.Buffer
@@ -74,7 +77,7 @@ func parseNotifications(data []byte) {
 		if n == 0 || err == io.EOF {
 			break
 		}
-		result, err := json.Marshal(nf)
+		result, err := jsonOpts.Marshal(&nf)
 		if err != nil {
 			log.Fatalf("unable to marshal to json, %v", err)
 		}
@@ -98,7 +101,7 @@ func parseSilences(data []byte) {
 			break
 		}
 
-		result, err := json.Marshal(silence)
+		result, err := jsonOpts.Marshal(&silence)
 		if err != nil {
 			log.Fatalf("unable to marshal to json, %v", err)
 		}
