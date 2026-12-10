@@ -2,7 +2,9 @@
 
 Order should be `CHANGE`, `FEATURE`, `ENHANCEMENT`, and `BUGFIX`
 
-## unreleased
+## v0.22.0
+* [CHANGE] Upgrade cortex to v1.22.0
+* [CHANGE] Upgrade Go to 1.27.3
 * [FEATURE] Publish `cortextool` via the `cortexproject/homebrew-tap` Homebrew tap #65
 
 ## v0.21.1
