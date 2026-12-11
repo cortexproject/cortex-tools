@@ -31,6 +31,7 @@ builds:
       - linux
     goarch:
       - amd64
+      - arm64
   - id: cortextool-windows
     ldflags:
       -s -w -X github.com/cortexproject/cortex-tools/pkg/version.Version={{.Version}}
@@ -72,6 +73,7 @@ builds:
       - linux
     goarch:
       - amd64
+      - arm64
   - id: benchtool-windows
     ldflags:
       -s -w -X github.com/cortexproject/cortex-tools/pkg/version.Version={{.Version}}
@@ -123,30 +125,52 @@ changelog:
     exclude:
       - '^docs:'
       - '^test:'
-dockers:
-  - ids:
+dockers_v2:
+  - id: cortextool
+    ids:
       - cortextool-linux
     dockerfile: cmd/cortextool/GR.Dockerfile
-    image_templates:
-      - "quay.io/cortexproject/cortex-tools:{{ .Tag }}"
-    build_flag_templates:
-    - "--pull"
-    - "--label=org.opencontainers.image.created={{.Date}}"
-    - "--label=org.opencontainers.image.name={{.ProjectName}}"
-    - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-    - "--label=org.opencontainers.image.version={{.Version}}"
-    - "--label=repository=https://github.com/cortexproject/cortex-tools"
-    - "--label=homepage=https://cortexmetrics.io"
-  - ids:
+    images:
+      - "quay.io/cortexproject/cortex-tools"
+    tags:
+      - "{{ .Tag }}"
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      "org.opencontainers.image.created": "{{ .Date }}"
+      "org.opencontainers.image.name": "{{ .ProjectName }}"
+      "org.opencontainers.image.revision": "{{ .FullCommit }}"
+      "org.opencontainers.image.version": "{{ .Version }}"
+      "repository": "https://github.com/cortexproject/cortex-tools"
+      "homepage": "https://cortexmetrics.io"
+    # The images had no attestations before. Keep them plain, so that the
+    # registry gets the same kind of image, only for two platforms now.
+    sbom: false
+    flags:
+      - "--pull"
+      - "--provenance=false"
+  - id: benchtool
+    ids:
       - benchtool-linux
     dockerfile: cmd/benchtool/GR.Dockerfile
-    image_templates:
-      - "quay.io/cortexproject/benchtool:{{ .Tag }}"
-    build_flag_templates:
-    - "--pull"
-    - "--label=org.opencontainers.image.created={{.Date}}"
-    - "--label=org.opencontainers.image.name=benchtool"
-    - "--label=org.opencontainers.image.revision={{.FullCommit}}"
-    - "--label=org.opencontainers.image.version={{.Version}}"
-    - "--label=repository=https://github.com/cortexproject/cortex-tools/tree/main/cmd/benchtool"
-    - "--label=homepage=https://cortexmetrics.io"
+    images:
+      - "quay.io/cortexproject/benchtool"
+    tags:
+      - "{{ .Tag }}"
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      "org.opencontainers.image.created": "{{ .Date }}"
+      "org.opencontainers.image.name": "benchtool"
+      "org.opencontainers.image.revision": "{{ .FullCommit }}"
+      "org.opencontainers.image.version": "{{ .Version }}"
+      "repository": "https://github.com/cortexproject/cortex-tools/tree/main/cmd/benchtool"
+      "homepage": "https://cortexmetrics.io"
+    # The images had no attestations before. Keep them plain, so that the
+    # registry gets the same kind of image, only for two platforms now.
+    sbom: false
+    flags:
+      - "--pull"
+      - "--provenance=false"

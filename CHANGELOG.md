@@ -2,6 +2,10 @@
 
 Order should be `CHANGE`, `FEATURE`, `ENHANCEMENT`, and `BUGFIX`
 
+## master / unreleased
+* [CHANGE] Docker images: use Alpine 3.25 as the base image
+* [FEATURE] Publish linux arm64 binaries, and linux/arm64 Docker images next to linux/amd64
+
 ## v0.22.0
 * [CHANGE] Upgrade cortex to v1.22.0
 * [CHANGE] Upgrade Go to 1.27.3
