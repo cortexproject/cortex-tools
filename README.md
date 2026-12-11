@@ -27,9 +27,8 @@ brew install cortexproject/tap/cortextool
 ```
 
 The formula builds from source, so Homebrew installs Go as a build dependency and
-the install takes about a minute. Building rather than downloading is what lets
-it cover Linux arm64, which we publish no binary for: macOS arm64, macOS x86_64,
-Linux arm64 and Linux x86_64 are all supported.
+the install takes about a minute. macOS arm64, macOS x86_64, Linux arm64 and
+Linux x86_64 are all supported.
 
 Homebrew 6 and newer refuse to load formulae from an untrusted third-party tap.
 Passing the fully-qualified name above is enough on its own; to install by short
